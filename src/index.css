@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-card {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-glow-red {
+    box-shadow: 0 0 40px -10px rgba(225, 29, 72, 0.25);
+  }
+  .glass-glow-emerald {
+    box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
+  }
+}
+
