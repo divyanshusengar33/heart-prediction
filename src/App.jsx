@@ -19,25 +19,6 @@ import {
   Award,
   Clock
 } from 'lucide-react';
-import {
-  Chart as ChartJS,
-  RadialLinearScale,
-  PointElement,
-  LineElement,
-  Filler,
-  Tooltip,
-  Legend
-} from 'chart.js';
-import { Radar } from 'react-chartjs-2';
-
-ChartJS.register(
-  RadialLinearScale,
-  PointElement,
-  LineElement,
-  Filler,
-  Tooltip,
-  Legend
-);
 
 export default function App() {
   const [currentStep, setCurrentStep] = useState(1);
@@ -102,40 +83,6 @@ export default function App() {
     handleCalculate();
   }, []);
 
-  const radarData = {
-    labels: ['Blood Pressure', 'Cholesterol', 'Max HR Target', 'ST Depression', 'Vessel Occlusion', 'Angina Index'],
-    datasets: [
-      {
-        label: 'Patient Biomarkers',
-        data: [
-          Math.min(100, (formData.trestbps / 180) * 100),
-          Math.min(100, (formData.chol / 350) * 100),
-          Math.min(100, (formData.thalach / 200) * 100),
-          Math.min(100, (formData.oldpeak / 4) * 100),
-          Math.min(100, (formData.ca / 3) * 100),
-          Math.min(100, ((3 - formData.cp) / 3) * 100)
-        ],
-        backgroundColor: predictionResult?.hasDisease ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)',
-        borderColor: predictionResult?.hasDisease ? '#dc2626' : '#059669',
-        borderWidth: 2.5,
-        pointBackgroundColor: predictionResult?.hasDisease ? '#dc2626' : '#059669',
-        pointBorderColor: '#fff',
-      }
-    ]
-  };
-
-  const radarOptions = {
-    scales: {
-      r: {
-        angleLines: { color: 'rgba(203, 213, 225, 0.6)' },
-        grid: { color: 'rgba(203, 213, 225, 0.6)' },
-        pointLabels: { color: '#475569', font: { size: 11, weight: '700' } },
-        ticks: { display: false, max: 100 }
-      }
-    },
-    plugins: { legend: { display: false } },
-    maintainAspectRatio: false
-  };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
@@ -161,10 +108,7 @@ export default function App() {
               <Cpu className="w-4 h-4 text-rose-600" />
               <span>Diagnostic Engine Active</span>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-              Live Model Ready
-            </div>
+
           </div>
         </div>
       </header>
@@ -613,16 +557,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Radar Profile Card */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl">
-              <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">Biomarker Radar Analysis</h4>
-                <span className="text-[11px] text-slate-400 font-bold">6 Normalized Axes</span>
-              </div>
-              <div className="h-64 w-full relative">
-                <Radar data={radarData} options={radarOptions} />
-              </div>
-            </div>
 
           </div>
 
